@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOHN IMPORT - Importaciones & Venta de Perfumes, Relojes y Teléfonos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="menu-btn" onclick="toggleMenu()">
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+        </div>
+        <div class="logo-container">
+            <img src="Imagenes/logo1.png" alt="JOHN IMPORT" class="main-logo">
+        </div>
+    </header>
+
+    <nav id="sidebar" class="sidebar">
+        <div class="close-btn" onclick="toggleMenu()">&times;</div>
+        <div class="menu-header">
+            <img src="Imagenes/logo1.png" alt="Logo Menú" class="sidebar-logo">
+        </div>
+        <ul class="menu-links">
+            <li class="has-submenu">
+                <div class="submenu-header" onclick="toggleSubmenu(event, this)">
+                    <span>Perfumes</span>
+                    <i class="fas fa-chevron-right arrow-icon"></i>
+                </div>
+                <ul class="submenu-content">
+                    <li><a href="perfumes.html" class="menu-item-link">Ver Todo Perfumes</a></li>
+                    <li><a href="perfumes.html" class="menu-item-link">Perfumes para Mujer</a></li>
+                    <li><a href="perfumes.html" class="menu-item-link">Perfumes para Hombre</a></li>
+                </ul>
+            </li>
+            <li><a href="#" class="single-link">Relojes</a></li>
+            <hr style="opacity: 0.1; margin: 10px 0;">
+            <li><a href="#" class="single-link">Teléfonos</a></li>
+            <hr style="opacity: 0.1; margin: 10px 0;">
+            <li><a href="#" class="single-link">Importacion</a></li>
+            <li><a href="#" class="single-link">Iphone</a></li>
+            <li><a href="#" class="single-link">Aprende a Importar</a></li>
+            <hr style="opacity: 0.1; margin: 10px 0;">
+            <li><a href="#" class="single-link">Viajeros</a></li>
+        </ul>
+    </nav>
+
+    <div id="overlay" onclick="toggleMenu()"></div>
+
+    <main>
+        <section class="video-slider">
+            <div class="slider-container">
+                
+                <div class="video-slide active">
+                    <video autoplay muted loop playsinline id="v1">
+                        <source src="Videos/Perfumes/Video1.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-overlay">
+                        <img src="Imagenes/logo1.png" alt="Logo" class="overlay-logo">
+                        <h1>MAUVEX</h1>
+                        <p>Importación & Venta de perfumes, relojes y teléfonos en Perú</p>
+                        <a href="https://wa.me/992956034" class="btn-whatsapp-slider">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="video-slide">
+                    <video muted loop playsinline id="v2">
+                        <source src="Videos/Perfumes/Video2.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-overlay">
+                        <img src="Imagenes/logo2.png" alt="Logo" class="overlay-logo">
+                        <h1>FRAGANCIAS EXCLUSIVAS</h1>
+                        <p>Aromas que definen tu estilo personal</p>
+                        <a href="https://wa.me/992956034" class="btn-whatsapp-slider">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="video-slide">
+                    <video muted loop playsinline id="v3">
+                        <source src="Videos/Relojes/Video4.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-overlay">
+                        <img src="Imagenes/logo2.png" alt="Logo" class="overlay-logo">
+                        <h1>RELOJES DE LUJO</h1>
+                        <p>Elegancia y precisión en cada segundo</p>
+                        <a href="https://wa.me/992956034" class="btn-whatsapp-slider">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="video-slide">
+                    <video muted loop playsinline id="v4">
+                        <source src="Videos/Relojes/Video2.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-overlay">
+                        <img src="Imagenes/logo2.png" alt="Logo" class="overlay-logo">
+                        <h1>COLECCIÓN PREMIER</h1>
+                        <p>Las mejores marcas de relojería internacional</p>
+                        <a href="https://wa.me/992956034" class="btn-whatsapp-slider">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="video-slide">
+                    <video muted loop playsinline id="v5">
+                        <source src="Videos/Telefonos/Video1.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-overlay">
+                        <img src="Imagenes/logo3.png" alt="Logo" class="overlay-logo">
+                        <h1>iPHONE & TECNOLOGÍA</h1>
+                        <p>Lo último en tecnología Apple a tu alcance</p>
+                        <a href="https://wa.me/992956034" class="btn-whatsapp-slider">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="video-slide">
+                    <video muted loop playsinline id="v6">
+                        <source src="Videos/Telefonos/Video2.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-overlay">
+                        <img src="Imagenes/logo3.png" alt="Logo" class="overlay-logo">
+                        <h1>SMARTPHONES TOP</h1>
+                        <p>Equipos originales con garantía total</p>
+                        <a href="https://wa.me/992956034" class="btn-whatsapp-slider">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <button class="slider-arrow prev" onclick="changeSlide(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-arrow next" onclick="changeSlide(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </section>
+    </main>
+
+    <section class="newsletter-section">
+        <div class="newsletter-container">
+            <div class="newsletter-text">
+                <h2>Comunidad Mauvex</h2>
+                <h3>Únete a Mauvex y aprende a importar cualquier producto</h3>
+                <p>Conviértete en un experto en importaciones. Suscríbete para recibir guías exclusivas, tips de aduanas y las mejores estrategias.</p>
+            </div>
+            <form class="newsletter-form" id="import-form">
+                <div class="newsletter-inputs">
+                    <input type="text" id="import-name" placeholder="Tus nombres y apellidos" required>
+                    <button type="submit">
+                        <i class="fas fa-rocket"></i> ¡Quiero aprender a importar!
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div style="margin-bottom: 25px;">
+                <img src="Imagenes/logo1.png" alt="JOHN IMPORT" style="height: 40px; filter: brightness(0) invert(1); margin-bottom: 10px;">
+                <h3 style="color: white; font-size: 1.2rem; letter-spacing: 2px;">TU FRAGANCIA IDEAL</h3>
+                <p style="color: #aaa; font-size: 14px;">Perfumes originales, accesibles para todos.</p>
+            </div>
+
+            <div class="social-links" style="margin-bottom: 30px; display: flex; justify-content: center; gap: 20px;">
+                <a href="#" style="color: white; font-size: 20px;"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/jhonmazza/" style="color: white; font-size: 20px;" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@lf.perfumeria9" style="color: white; font-size: 20px;" target="_blank"><i class="fab fa-tiktok"></i></a>
+            </div>
+
+            <div class="legal-links" style="display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-bottom: 20px; font-size: 12px;">
+                <a href="Politicas/Pprivavidad.html" style="color: #ccc; text-decoration: none;">Políticas de Privacidad</a>
+                <a href="Politicas/Pcookies.html" style="color: #ccc; text-decoration: none;">Políticas de Cookies</a>
+                <a href="Politicas/TerminosCondiciones.html" style="color: #ccc; text-decoration: none;">Términos y Condiciones</a>
+                <a href="Politicas/CambiosDevoluciones.html" style="color: #ccc; text-decoration: none;">Cambios y Devoluciones</a>
+            </div>
+
+            <div class="copyright" style="border-top: 1px solid #333; padding-top: 20px; color: #666;">
+                &copy; 2026 MAUVEX. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/992956034" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>

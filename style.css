@@ -1,0 +1,276 @@
+/* =========================================
+    1. ESTILOS GENERALES Y BASE
+   ========================================= */
+body {
+    font-family: 'Helvetica', Arial, sans-serif;
+    margin: 0;
+    background-color: #000;
+    color: white;
+    overflow-x: hidden; 
+}
+
+header {
+    background-color: #000;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #222;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.main-logo { 
+    height: 55px; 
+    margin-left: 15px; 
+    transition: transform 0.3s ease;
+}
+
+.menu-btn { cursor: pointer; }
+.line { width: 25px; height: 2px; background-color: white; margin: 6px 0; }
+
+/* Sidebar (Menú Lateral) */
+.sidebar {
+    position: fixed;
+    top: 0; left: 0; width: 320px; height: 100%;
+    background: linear-gradient(180deg, #0a4420 0%, #000 100%);
+    z-index: 2000;
+    transform: translateX(-100%);
+    transition: 0.4s ease;
+    overflow-y: auto;
+}
+.sidebar.active { transform: translateX(0); }
+.sidebar-logo { width: 170px; display: block; margin: 20px auto; }
+.close-btn { position: absolute; top: 15px; right: 20px; font-size: 30px; cursor: pointer; }
+
+/* Enlaces del Menú */
+.menu-links { list-style: none; padding: 0; margin-top: 20px; }
+
+.submenu-header, .single-link {
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.arrow-icon { font-size: 12px; transition: transform 0.3s; }
+
+/* CORRECCIÓN DE SUBMENÚ (CUADROS) */
+.submenu-content {
+    list-style: none;
+    padding: 0; /* Elimina espacios extra */
+    background-color: rgba(0,0,0,0.4); /* Fondo más oscuro para los sub-items */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+}
+
+/* ESTILO PARA LOS ENLACES DENTRO DEL SUBMENÚ */
+.menu-item-link {
+    display: block; /* Para que ocupen todo el ancho (forma de cuadro) */
+    padding: 15px 40px; /* Espaciado interno */
+    color: #eee; /* Texto casi blanco */
+    text-decoration: none; /* Quita el subrayado */
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    transition: background 0.3s;
+}
+
+.menu-item-link:hover {
+    background-color: rgba(255,255,255,0.1); /* Efecto al pasar el mouse */
+    color: white;
+}
+
+.has-submenu.active > .submenu-content { 
+    max-height: 500px; 
+}
+
+.has-submenu.active > .submenu-header .arrow-icon { 
+    transform: rotate(90deg); 
+}
+
+#overlay { 
+    display: none; 
+    position: fixed; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%; 
+    background: rgba(0,0,0,0.7); 
+    z-index: 1500; 
+}
+#overlay.active { display: block; }
+
+/* =========================================
+    2. SLIDER DE VIDEOS
+   ========================================= */
+.video-slider {
+    position: relative;
+    width: 100%;
+    height: 85vh;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.video-slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease-in-out;
+}
+.video-slide.active { opacity: 1; visibility: visible; }
+.video-slide video { width: 100%; height: 100%; object-fit: cover; }
+
+.video-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    text-align: center;
+    padding: 20px;
+    z-index: 5;
+}
+
+.overlay-logo {
+    height: 130px; 
+    width: auto;
+    margin-bottom: 15px;
+    object-fit: contain;
+}
+
+.video-overlay h1 { 
+    font-size: clamp(2rem, 8vw, 4rem); 
+    letter-spacing: 4px; 
+    font-weight: bold; 
+    margin-bottom: 15px; 
+}
+
+.video-overlay p { 
+    font-size: clamp(1rem, 4vw, 1.2rem); 
+    margin-bottom: 25px; 
+    max-width: 600px; 
+}
+
+.slider-arrow {
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    color: white; border: none;
+    width: 55px; height: 55px;
+    border-radius: 50%; cursor: pointer;
+    transition: 0.3s; display: flex;
+    align-items: center; justify-content: center;
+}
+.slider-arrow:hover { background: rgba(255, 255, 255, 0.4); transform: translateY(-50%) scale(1.1); }
+.slider-arrow.prev { left: 20px; }
+.slider-arrow.next { right: 20px; }
+
+.btn-whatsapp-slider {
+    background-color: #25d366;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: 0.3s;
+}
+
+/* =========================================
+    3. SECCIÓN BOLETÍN (NEWSLETTER)
+   ========================================= */
+.newsletter-section {
+    background-color: #ffffff;
+    padding: 80px 20px;
+    color: #333;
+}
+
+.newsletter-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.newsletter-text { flex: 1; }
+.newsletter-text h2 { font-size: 14px; text-transform: uppercase; color: #999; letter-spacing: 1px; margin-bottom: 10px; }
+.newsletter-text h3 { font-size: 2.2rem; color: #000; margin-bottom: 15px; font-weight: bold; }
+
+.newsletter-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.newsletter-form input[type="text"] {
+    width: 100%;
+    padding: 18px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.newsletter-form button {
+    width: 100%;
+    padding: 18px;
+    background-color: #000;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s ease;
+    box-sizing: border-box;
+}
+.newsletter-form button:hover { background-color: #440a0a; }
+
+/* =========================================
+    4. FOOTER Y RESPONSIVO
+   ========================================= */
+.main-footer {
+    background: #000;
+    color: #777;
+    text-align: center;
+    padding: 60px 20px;
+    border-top: 1px solid #222;
+}
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 25px; right: 25px;
+    background: #25d366; color: white;
+    width: 65px; height: 65px;
+    border-radius: 50%; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 34px; z-index: 3000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 850px) {
+    .newsletter-container { flex-direction: column; text-align: center; }
+    .video-slider { height: 75vh; }
+    .main-logo { height: 45px; }
+    .overlay-logo { height: 80px; }
+}
